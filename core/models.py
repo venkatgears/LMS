@@ -1,31 +1,52 @@
 from django.db import models
+from django.contrib.auth.models import User
 
-class Recording(models.Model):
-    title = models.CharField(max_length=200)
-    youtube_id = models.CharField(max_length=50)
-    date = models.DateField()
-
-    def __str__(self):
-        return self.title
-
-
-class StudyMaterial(models.Model):
-    title = models.CharField(max_length=200)
-    drive_file_id = models.CharField(max_length=100)
-    subject = models.CharField(max_length=100)
+class Course(models.Model):
+    name = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
 
     def __str__(self):
-        return self.title
+        return self.name
+
+class Subject(models.Model):
+    course = models.ForeignKey(Course, on_delete=models.CASCADE)
+    name = models.CharField(max_length=200)
+
+    def __str__(self):
+        return f"{self.course.name} - {self.name}"
+
+class Unit(models.Model):
+    subject = models.ForeignKey(Subject, on_delete=models.CASCADE)
+    name = models.CharField(max_length=200)
+
+    def __str__(self):
+        return f"{self.subject.name} - {self.name}"
 
 
 from django.contrib.auth.models import User
 
-class Test(models.Model):
-    title = models.CharField(max_length=200)
-    date = models.DateField()
+class Enrollment(models.Model):
+    student = models.ForeignKey(User, on_delete=models.CASCADE)
+    course = models.ForeignKey(Course, on_delete=models.CASCADE)
 
     def __str__(self):
-        return self.title
+        return f"{self.student.username} → {self.course.name}"
+
+class Recording(models.Model):
+    unit = models.ForeignKey(Unit, on_delete=models.CASCADE)
+    title = models.CharField(max_length=200)
+    youtube_id = models.CharField(max_length=50)
+    date = models.DateField()
+
+class StudyMaterial(models.Model):
+    unit = models.ForeignKey(Unit, on_delete=models.CASCADE)
+    title = models.CharField(max_length=200)
+    drive_file_id = models.CharField(max_length=100)
+
+class Test(models.Model):
+    unit = models.ForeignKey(Unit, on_delete=models.CASCADE)
+    title = models.CharField(max_length=200)
+    date = models.DateField()
 
 
 class Question(models.Model):
@@ -43,10 +64,9 @@ class Question(models.Model):
     def __str__(self):
         return self.text[:50]
 
+
 class Answer(models.Model):
     student = models.ForeignKey(User, on_delete=models.CASCADE)
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
     selected_option = models.CharField(max_length=1)
     is_correct = models.BooleanField(default=False)
-
-

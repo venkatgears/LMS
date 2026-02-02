@@ -1,7 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Page Title{% endblock %}
+{% block content %}
+
 <h2>Test Result</h2>
 
-<p>Total Questions: {{ total }}</p>
-<p>Correct Answers: {{ correct }}</p>
-<p>Score: {{ correct }} / {{ total }}</p>
+<p>Correct: {{ correct }}</p>
+<p>Total: {{ total }}</p>
 
-<a href="/">Back to Dashboard</a>
+<a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+{% endblock %}

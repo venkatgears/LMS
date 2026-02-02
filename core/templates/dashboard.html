@@ -1,17 +1,20 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Dashboard</title>
-</head>
-<body>
-<h2>Welcome {{ request.user.username }}</h2>
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
 
-<ul>
-    <li><a href="{% url 'recordings' %}">Class Recordings</a></li>
-    <li><a href="{% url 'materials' %}">Study Materials</a></li>
-    <li><a href="{% url 'tests' %}">Daily Test</a></li>
-</ul>
+{% block content %}
+<h3 class="mb-4">Dashboard</h3>
 
-<a href="{% url 'logout' %}">Logout</a>
-</body>
-</html>
+<div class="row">
+  <div class="col-md-4 mb-3">
+    <div class="card shadow-sm text-center">
+      <div class="card-body">
+        <h5 class="card-title">🎓 My Courses</h5>
+        <p class="text-muted">View enrolled courses</p>
+        <a href="{% url 'my_courses' %}" class="btn btn-primary w-100">
+          Open
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

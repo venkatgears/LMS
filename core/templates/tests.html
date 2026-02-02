@@ -1,12 +1,19 @@
-<h2>Daily Tests</h2>
+{% extends "base.html" %}
+{% block title %}Tests{% endblock %}
 
+{% block content %}
+<h3 class="mb-4">Tests</h3>
+
+<div class="list-group">
 {% for t in tests %}
-  <p>
-    {{ t.title }} –
-    <a href="{% url 'take_test' t.id %}">Start</a>
-  </p>
+  <div class="list-group-item d-flex justify-content-between align-items-center">
+    <strong>{{ t.title }}</strong>
+    <a href="{% url 'take_test' t.id %}" class="btn btn-sm btn-primary">
+      Start Test
+    </a>
+  </div>
 {% empty %}
-  <p>No tests</p>
+  <p>No tests available.</p>
 {% endfor %}
-
-<a href="/">Back</a>
+</div>
+{% endblock %}
