@@ -1,7 +1,22 @@
-<h2>Test Result</h2>
-
-<p>Total Questions: {{ total }}</p>
-<p>Correct Answers: {{ correct }}</p>
-<p>Score: {{ correct }} / {{ total }}</p>
-
-<a href="/">Back to Dashboard</a>
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test Result</title>
+  <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+</head>
+<body>
+<div class="container center">
+  <header class="site-header">
+    <div class="site-logo"><a href="/" aria-label="Classroom home"><img src="{% static 'core/logo.svg' %}" alt="logo"></a><div class="site-title">Test Result</div></div>
+    <nav class="site-nav"><a href="/">Dashboard</a></nav>
+  </header>
+  <h2>Test Result</h2>
+  <p>Total Questions: {{ total }}</p>
+  <p>Correct Answers: {{ correct }}</p>
+  <p>Score: {{ correct }} / {{ total }}</p>
+  <div style="margin-top:16px"><a class="btn" href="/">Back to Dashboard</a></div>
+</div>
+</body>
+</html>

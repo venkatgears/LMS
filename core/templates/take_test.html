@@ -1,15 +1,33 @@
-<form method="post">
-{% csrf_token %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take Test</title>
+  <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+</head>
+<body>
+<div class="container">
+  <header class="site-header">
+    <div class="site-logo"><a href="/" aria-label="Classroom home"><img src="{% static 'core/logo.svg' %}" alt="logo"></a><div class="site-title">Take Test</div></div>
+    <nav class="site-nav"><a href="{% url 'tests' %}">Back to Tests</a></nav>
+  </header>
+  <h2>Take Test</h2>
+  <form method="post">
+    {% csrf_token %}
 
-{% for q in questions %}
-  <p>{{ q.text }}</p>
+    {% for q in questions %}
+      <div class="card">
+        <p><strong>{{ forloop.counter }}. {{ q.text }}</strong></p>
+        <label><input type="radio" name="{{ q.id }}" value="A"> {{ q.option_a }}</label><br>
+        <label><input type="radio" name="{{ q.id }}" value="B"> {{ q.option_b }}</label><br>
+        <label><input type="radio" name="{{ q.id }}" value="C"> {{ q.option_c }}</label><br>
+        <label><input type="radio" name="{{ q.id }}" value="D"> {{ q.option_d }}</label>
+      </div>
+    {% endfor %}
 
-  <label><input type="radio" name="{{ q.id }}" value="A"> {{ q.option_a }}</label><br>
-  <label><input type="radio" name="{{ q.id }}" value="B"> {{ q.option_b }}</label><br>
-  <label><input type="radio" name="{{ q.id }}" value="C"> {{ q.option_c }}</label><br>
-  <label><input type="radio" name="{{ q.id }}" value="D"> {{ q.option_d }}</label><br>
-  <hr>
-{% endfor %}
-
-<button type="submit">Submit</button>
-</form>
+    <div class="center" style="margin-top:12px"><button type="submit" class="btn">Submit</button></div>
+  </form>
+</div>
+</body>
+</html>

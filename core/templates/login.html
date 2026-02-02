@@ -1,15 +1,20 @@
+{% load static %}
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Student Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Login</title>
+  <link rel="stylesheet" href="{% static 'core/styles.css' %}">
 </head>
 <body>
-<h2>Login</h2>
-
-<form method="post">
+<div class="container center">
+  <a href="/" aria-label="home"><img src="{% static 'core/logo.svg' %}" alt="logo" style="width:86px;height:auto;margin-bottom:10px"></a>
+  <h2>Login</h2>
+  <form method="post" style="max-width:420px;margin:0 auto">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit">Login</button>
-</form>
+    <button type="submit" class="btn">Login</button>
+  </form>
+</div>
 </body>
 </html>

@@ -1,24 +1,41 @@
+{% load static %}
 <!DOCTYPE html>
 <html>
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Class Recordings</title>
+    <link rel="stylesheet" href="{% static 'core/styles.css' %}">
 </head>
 <body>
-
+<div class="container">
+<header class="site-header">
+  <div class="site-logo">
+    <a href="/" aria-label="Classroom home"><img src="{% static 'core/logo.svg' %}" alt="logo"></a>
+    <div class="site-title">Class Recordings</div>
+  </div>
+  <nav class="site-nav">
+    <a href="/">Dashboard</a>
+    <a href="{% url 'materials' %}">Materials</a>
+    <a class="active" href="{% url 'recordings' %}">Recordings</a>
+  </nav>
+</header>
 <h2>Class Recordings</h2>
 
 {% for r in recordings %}
   <h4>{{ r.title }} ({{ r.date }})</h4>
-  <iframe width="719" height="321" src="https://www.youtube.com/embed/{{ r.youtube_id }}"
-        title="Recording 2026 01 27 174808 mp4 ct" frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <div class="media-wrapper">
+    <iframe src="https://www.youtube.com/embed/{{ r.youtube_id }}"
+      title="{{ r.title }}" frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
   <hr>
 {% empty %}
   <p>No recordings available</p>
 {% endfor %}
 
-<a href="/">Back</a>
+<div class="center"><a class="btn" href="/">Back</a></div>
+</div>
 </body>
 </html>
 
