@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+<h2>Welcome {{ request.user.username }}</h2>
+
+<ul>
+    <li><a href="{% url 'recordings' %}">Class Recordings</a></li>
+    <li><a href="{% url 'materials' %}">Study Materials</a></li>
+    <li><a href="{% url 'tests' %}">Daily Test</a></li>
+</ul>
+
+<a href="{% url 'logout' %}">Logout</a>
+</body>
+</html>

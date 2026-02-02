@@ -1,0 +1,12 @@
+<h2>Daily Tests</h2>
+
+{% for t in tests %}
+  <p>
+    {{ t.title }} –
+    <a href="{% url 'take_test' t.id %}">Start</a>
+  </p>
+{% empty %}
+  <p>No tests</p>
+{% endfor %}
+
+<a href="/">Back</a>
